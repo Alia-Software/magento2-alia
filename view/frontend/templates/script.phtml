@@ -14,5 +14,6 @@ if ($src === null) {
 <?= /* @noEscape */ $secureRenderer->renderTag('script', [
     'src' => $src,
     'async' => 'async',
+    'referrerpolicy' => 'strict-origin',
     'data-page-type' => $viewModel->getPageType(),
 ], null, false) ?>
