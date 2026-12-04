@@ -24,6 +24,10 @@ If your browser blocks the window, allow pop-ups for your Magento admin and clic
 
 A copy of your store on another address, such as a staging site, doesn't show popups until you connect it as its own store.
 
+## Order success page
+
+Popups don't show on checkout or payment pages. To show them on the order success page, for example to ask customers how they heard about you, turn on **Show popups on the order success page** in **Stores > Configuration > General > Alia**. Magento treats the order success page as a payment page under PCI DSS, so turn this on only if your PCI assessment allows third-party scripts there.
+
 ## Orders
 
 Alia reports the revenue its popups bring in, so the module sends your orders to Alia from a scheduled task, `alia_send_orders`, in its own cron group, `alia`. It runs every minute with Magento's normal cron (`bin/magento cron:run`), so make sure cron is running. If Alia stops hearing from the store, it shows that orders are delayed. Popups and discount codes keep working.

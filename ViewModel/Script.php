@@ -21,6 +21,11 @@ class Script implements ArgumentInterface
         'hyva_checkout_',
     ];
 
+    private const ORDER_SUCCESS_ACTIONS = [
+        'checkout_onepage_success',
+        'multishipping_checkout_success',
+    ];
+
     public function __construct(
         private readonly Http $request,
         private readonly StoreManagerInterface $storeManager,
@@ -57,6 +62,14 @@ class Script implements ArgumentInterface
 
     private function isCheckout(string $action): bool
     {
+        // Magento lists the order success page as a payment page, so loading there is the
+        // merchant's call.
+        if (in_array($action, self::ORDER_SUCCESS_ACTIONS, true)) {
+            return !$this->scopeConfig->isSetFlag(
+                'alia/popups/order_success_page',
+                ScopeInterface::SCOPE_STORE
+            );
+        }
         if (str_starts_with($action, 'checkout_cart_')) {
             return false;
         }

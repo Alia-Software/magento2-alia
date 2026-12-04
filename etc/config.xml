@@ -5,6 +5,9 @@
             <general>
                 <backend_url>https://backend.alia-prod.com</backend_url>
             </general>
+            <popups>
+                <order_success_page>0</order_success_page>
+            </popups>
         </alia>
     </default>
 </config>
